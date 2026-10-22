@@ -1,16 +1,16 @@
 <!--
-title: Chenxi lab host — ThinkSystem ST650 V2 hardware, cooling, power
-description: Field inventory of aiserver (SSH alias chenxi) — chassis, dual Xeon 8375C, 256 GB DDR4, 4× A100-SXM4-40GB, chassis fans, dual 1800 W PSUs, and a dated IPMI/nvidia-smi snapshot.
+title: a100 lab host — ThinkSystem ST650 V2 hardware, cooling, power
+description: Field inventory of aiserver (SSH alias a100, formerly chenxi) — chassis, dual Xeon 8375C, 256 GB DDR4, 4× A100-SXM4-40GB, chassis fans, dual 1800 W PSUs, and a dated IPMI/nvidia-smi snapshot.
 language: [en, zh]
 updated: 2026-10-22
-tags: [chenxi, aiserver, thinksystem, st650-v2, a100, ipmi, cooling, psu]
-verified: SSH chenxi / dmidecode + ipmitool + nvidia-smi / 2026-10-22 ~11:40 UTC
+tags: [a100, aiserver, thinksystem, st650-v2, ipmi, cooling, psu]
+verified: SSH a100 / dmidecode + ipmitool + nvidia-smi / 2026-10-22 ~11:40 UTC
 -->
 
-# 04 · Chenxi lab host hardware / 实验室主机硬件
+# 04 · a100 lab host hardware / 实验室主机硬件
 
-> Snapshot **2026-10-22 ~11:40 UTC**, collected on `aiserver` via SSH alias `chenxi` (`dmidecode`, `ipmitool`, `nvidia-smi`, `lscpu`, `lsblk`). Chassis DMI Power Supply State and Thermal State were both **Safe**.
-> 快照 **2026-10-22 ~11:40 UTC**，在 `aiserver` 上通过 SSH 别名 `chenxi` 采集（`dmidecode`、`ipmitool`、`nvidia-smi`、`lscpu`、`lsblk`）。机箱 DMI 电源状态和热状态都是 **Safe**。
+> Snapshot **2026-10-22 ~11:40 UTC**, collected on `aiserver` via SSH alias `a100` (`dmidecode`, `ipmitool`, `nvidia-smi`, `lscpu`, `lsblk`). Chassis DMI Power Supply State and Thermal State were both **Safe**. The SSH name was `chenxi` until 2026-10-22.
+> 快照 **2026-10-22 ~11:40 UTC**，在 `aiserver` 上通过 SSH 别名 `a100` 采集（`dmidecode`、`ipmitool`、`nvidia-smi`、`lscpu`、`lsblk`）。机箱 DMI 电源状态和热状态都是 **Safe**。SSH 称呼在 2026-10-22 前是 `chenxi`。
 >
 > Identity (SKU, DIMM map, PSU FRU) is stable. Temperatures, fan RPM, and watts are a live sample and will move with load.
 > 机型 / 内存槽位 / 电源 FRU 是稳定身份。温度、风扇转速、瓦数是当时负载下的现场样本，会随任务变化。
@@ -24,6 +24,8 @@ This host is a **shared lab GPU node**, separate from the WSL RTX 5080 mining PC
 
 | Item / 项 | Value / 值 |
 |---|---|
+| Call name / 称呼 | SSH `a100`（旧别名 `chenxi` 仍可用） |
+| OS hostname | `aiserver`（未改） |
 | Product / 产品 | Lenovo ThinkSystem ST650 V2 |
 | Form / 形态 | Tower / 塔式（可上架，约 4U） |
 | SKU | `7Z74CTO1WW` |
@@ -188,12 +190,12 @@ Process names change. This table is only the 11:40 UTC sample, so you can match 
 ## 5. How to re-read / 怎么复测
 
 ```bash
-ssh chenxi 'hostname; date -u; uptime'
-ssh chenxi 'sudo dmidecode -t system -t processor -t 39 | less'
-ssh chenxi 'sudo ipmitool sdr elist | egrep -i "Sys Power|CPU Power|Mem Power|PSU. AC|PSU. DC|Ambient|Fan |Air Flow|CPU . Temp|12V"'
-ssh chenxi 'sudo ipmitool dcmi power reading'
-ssh chenxi 'nvidia-smi --query-gpu=index,name,power.draw,power.limit,temperature.gpu,utilization.gpu,memory.used --format=csv'
-ssh chenxi 'sensors'
+ssh a100 'hostname; date -u; uptime'
+ssh a100 'sudo dmidecode -t system -t processor -t 39 | less'
+ssh a100 'sudo ipmitool sdr elist | egrep -i "Sys Power|CPU Power|Mem Power|PSU. AC|PSU. DC|Ambient|Fan |Air Flow|CPU . Temp|12V"'
+ssh a100 'sudo ipmitool dcmi power reading'
+ssh a100 'nvidia-smi --query-gpu=index,name,power.draw,power.limit,temperature.gpu,utilization.gpu,memory.used --format=csv'
+ssh a100 'sensors'
 ```
 
 `nvidia-smi` is world-readable on this host (`/dev/nvidia*` 0666). IPMI and `dmidecode` need sudo; `trainer2` has passwordless sudo.
