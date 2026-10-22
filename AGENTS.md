@@ -2,7 +2,7 @@
 title: AGENTS.md — context & conventions for AI agents
 description: Machine-oriented brief so an AI coding agent can safely continue this Pearl (PRL) mining project without re-discovering the gotchas.
 language: [en, zh]
-updated: 2026-09-27
+updated: 2026-10-22
 -->
 
 # AGENTS.md
@@ -11,8 +11,8 @@ Context and conventions for AI coding agents working in this repo. Humans: see [
 给在本仓库工作的 AI 代理的上下文与约定。人类请看 [README.md](README.md)。
 
 ## What this repo is / 这是什么
-A documentation-only, field-tested guide to mining **Pearl L1 (native PRL)** on Windows/WSL2 + one NVIDIA GPU. No application code; only Markdown under `docs/`.
-仅文档、已实测的 **Pearl L1 原生 PRL** 挖矿指南（Windows/WSL2 + 单 NVIDIA 显卡）。无应用代码，只有 `docs/` 下的 Markdown。
+A documentation-only, field-tested guide to mining **Pearl L1 (native PRL)** on Windows/WSL2 + one NVIDIA GPU, plus a lab-host hardware inventory. No application code; only Markdown under `docs/`.
+仅文档、已实测的 **Pearl L1 原生 PRL** 挖矿指南（Windows/WSL2 + 单 NVIDIA 显卡），另附实验室主机硬件清单。无应用代码，只有 `docs/` 下的 Markdown。
 
 ## Hard safety rules / 安全硬规则
 1. **Never** write a real seed phrase / mnemonic / private key / wallet password anywhere in this repo or in chat. Treat any leaked mnemonic as compromised → recreate the wallet.
@@ -33,6 +33,7 @@ A documentation-only, field-tested guide to mining **Pearl L1 (native PRL)** on 
 - On-chain balance (no wallet required): `GET https://pearltrack.io/api/v1/address/<address>` → `balancePrl`, `totalReceivedPrl`, `totalSentPrl`.
 - Stop the miner with `tmux kill-session -t pearl` or an exact PID. Do not `pkill -f` a pattern that also appears in the remote shell command line.
 - `--gpu-fan` is skipped without root NVML. Passwordless sudo is unavailable.
+- Chenxi lab host (`aiserver`, SSH alias `chenxi`) hardware, cooling, and PSU: [docs/04](docs/04-chenxi-hardware.md). Lenovo ThinkSystem ST650 V2, 2× Xeon Platinum 8375C, 256 GB DDR4, 4× A100-SXM4-40GB **capped at 250 W**, dual 1800 W Platinum N+N. Snapshot 2026-10-22 ~11:40 UTC. Do not mix those figures with the WSL RTX 5080.
 
 ## Historical facts (do not treat as the live path) / 历史事实
 - AlphaMiner `alpha-miner` v1.7.6-beta, SHA256 `c84396e2ff4ded14a8c83cd253761b46dd40927c5c43a39a20aac9ff8bdfbfe5`. AlphaPool did not credit this build on the RTX 5080; a later AlphaMiner 1.9.5.2 existed and was then retired.

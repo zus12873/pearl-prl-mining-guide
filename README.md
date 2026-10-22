@@ -39,6 +39,7 @@ This repo is a **reproducible, field-tested** record of mining **Pearl L1 (nativ
 | [docs/01-feasibility-and-roi.md](docs/01-feasibility-and-roi.md) | Feasibility & ROI: rented 4090 vs owned 3090, electricity, break-even / 可行性与回报率：租 4090 vs 自有 3090、电费、盈亏线 |
 | [docs/02-deployment-runbook.md](docs/02-deployment-runbook.md) | **The verified step-by-step**: WSL GPU, wallet, miner, monitoring + gotchas / **已验证的逐步实操**：WSL GPU、钱包、矿工、监控 + 踩坑 |
 | [docs/03-tokens-and-cashout.md](docs/03-tokens-and-cashout.md) | Token disambiguation, cash-out routes, OTC fees, Ethereum gas math / 代币辨析、变现路径、OTC 费率、以太坊 gas 算法 |
+| [docs/04-chenxi-hardware.md](docs/04-chenxi-hardware.md) | Chenxi lab host (`aiserver`): ST650 V2, 4× A100, cooling, dual 1800 W PSU / 实验室主机硬件、散热、供电 |
 | [AGENTS.md](AGENTS.md) | Context & conventions for AI coding agents / 给 AI 编程代理的上下文与约定 |
 
 ---
