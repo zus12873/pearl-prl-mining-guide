@@ -24,10 +24,10 @@ This repo is a **reproducible, field-tested** record of mining **Pearl L1 (nativ
 **The PRL you mine (Pearl Research, an L1) is NOT the PRL on Binance (Perle, a different Solana project, delisted 2026-04-28).**
 **你挖的 PRL（Pearl Research，一条 L1）≠ 币安上的 PRL（Perle，另一个 Solana 项目，已于 2026-04-28 下架）。**
 
-- The completed cash-out is **SafeTrade** (PRL/USDT). It is **not** the PRL that was on Binance. Sending native PRL to a deposit address that does not start with `prl1p…` = **permanent loss**.
-- 已经跑通的变现是 **SafeTrade**（PRL/USDT）。它**不是**币安上曾有过的那个 PRL。把原生 PRL 充到不以 `prl1p…` 开头的地址 = **永久丢币**。
-- Two hops: Kryptex pays your `prl1p…` wallet automatically (minimum 1 PRL). Then `wallet → SafeTrade → sell PRL/USDT (0.1%) → USDT via TRC-20`. See [docs/03](docs/03-tokens-and-cashout.md).
-- 两段：Kryptex 达到 1 PRL 后自动打到你的 `prl1p…` 钱包。然后 `钱包 → SafeTrade → 卖 PRL/USDT（0.1%）→ USDT 走 TRC-20`。详见 [docs/03](docs/03-tokens-and-cashout.md)。
+- Cash out on **BigONE** (`big.one`), pair **PEARL/USDT**. It is **not** the PRL that was on Binance. Sending native PRL to a deposit address that does not start with `prl1p…` = **permanent loss**.
+- 变现走 **BigONE**（`big.one`，交易对 PEARL/USDT）。它**不是**币安上曾有过的那个 PRL。把原生 PRL 充到不以 `prl1p…` 开头的地址 = **永久丢币**。
+- Two hops: Kryptex pays your `prl1p…` wallet automatically (minimum 1 PRL). Then `wallet → BigONE → sell PEARL/USDT → USDT via TRC-20`. See [docs/03](docs/03-tokens-and-cashout.md).
+- 两段：Kryptex 达到 1 PRL 后自动打到你的 `prl1p…` 钱包。然后 `钱包 → BigONE → 卖 PEARL/USDT → USDT 走 TRC-20`。详见 [docs/03](docs/03-tokens-and-cashout.md)。
 - **Never** paste your seed phrase / mnemonic into any website, bot, or chat. / **绝不**把助记词输入任何网站、机器人或聊天。
 
 ---
